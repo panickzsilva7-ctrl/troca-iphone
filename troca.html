@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>iPhone 15 Pro — iPhoneBR</title>
+  <style>
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: #080d1a;
+      color: #ffffff;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    button { cursor: pointer; font-family: inherit; }
+
+    /* NAVBAR */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 32px;
+      background: #0b1120;
+      border-bottom: 1px solid #1a2d55;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 20px;
+      font-weight: 700;
+      color: #4da6ff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      color: #7a9cc4;
+    }
+
+    .nav-links a:hover { color: #4da6ff; }
+
+    .nav-direita {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-entrar {
+      background: transparent;
+      color: #4da6ff;
+      border: 1px solid #1e4d8c;
+      border-radius: 8px;
+      padding: 8px 18px;
+      font-size: 14px;
+    }
+
+    .btn-entrar:hover { background: #1a3a6e; }
+
+    .btn-cadastrar {
+      background: #1a6fd4;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 18px;
+      font-size: 14px;
+    }
+
+    .btn-cadastrar:hover { background: #2280f0; }
+
+    /* BREADCRUMB */
+    .breadcrumb {
+      padding: 14px 32px;
+      font-size: 13px;
+      color: #3a5a80;
+      border-bottom: 1px solid #1a2d55;
+      background: #0b1120;
+    }
+
+    .breadcrumb a { color: #4da6ff; }
+    .breadcrumb a:hover { text-decoration: underline; }
+
+    /* PRODUTO */
+    .produto-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      padding: 40px 32px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* GALERIA */
+    .galeria {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .imagem-principal {
+      background: #0d1426;
+      border: 1px solid #1a2d55;
+      border-radius: 16px;
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 100px;
+    }
+
+    .miniaturas {
+      display: flex;
+      gap: 10px;
+    }
+
+    .miniatura {
+      background: #0d1426;
+      border: 1px solid #1a2d55;
+      border-radius: 10px;
+      width: 70px;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+
+    .miniatura:hover,
+    .miniatura.ativa { border-color: #4da6ff; }
+
+    /* INFOS */
+    .produto-info { display: flex; flex-direction: column; gap: 20px; }
+
+    .produto-badge {
+      display: inline-flex;
+      gap: 8px;
+    }
+
+    .badge {
+      font-size: 12px;
+      padding: 4px 12px;
+      border-radius: 99px;
+      font-weight: 500;
+    }
+
+    .badge-verde  { background: #0a2218; color: #4caf7d; border: 1px solid #1a4d35; }
+    .badge-azul   { background: #0a1e3a; color: #4da6ff; border: 1px solid #1a3d70; }
+
+    .produto-nome {
+      font-size: 28px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+
+    .produto-avaliacao {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: #7a9cc4;
+    }
+
+    .estrelas { color: #f0b429; font-size: 15px; }
+
+    .produto-preco {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .preco-atual {
+      font-size: 32px;
+      font-weight: 700;
+      color: #4da6ff;
+    }
+
+    .preco-antigo {
+      font-size: 16px;
+      color: #3a5a80;
+      text-decoration: line-through;
+    }
+
+    .preco-parcelado {
+      font-size: 13px;
+      color: #7a9cc4;
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid #1a2d55;
+    }
+
+    /* ESPECIFICAÇÕES */
+    .specs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .spec {
+      background: #0d1426;
+      border: 1px solid #1a2d55;
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .spec-label {
+      font-size: 11px;
+      color: #3a5a80;
+      margin-bottom: 3px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .spec-valor {
+      font-size: 14px;
+      font-weight: 500;
+      color: #ffffff;
+    }
+
+    /* OPÇÕES */
+    .opcao-titulo {
+      font-size: 14px;
+      color: #7a9cc4;
+      margin-bottom: 10px;
+    }
+
+    .opcoes {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .opcao-btn {
+      background: #0d1426;
+      border: 1px solid #1a2d55;
+      border-radius: 8px;
+      padding: 8px 16px;
+      font-size: 13px;
+      color: #7a9cc4;
+      transition: all 0.2s;
+    }
+
+    .opcao-btn:hover,
+    .opcao-btn.ativo {
+      border-color: #4da6ff;
+      color: #4da6ff;
+      background: #0a1e3a;
+    }
+
+    /* BOTÕES DE AÇÃO */
+    .acoes { display: flex; flex-direction: column; gap: 10px; }
+
+    .btn-comprar {
+      background: #1a6fd4;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 15px;
+      font-size: 15px;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+
+    .btn-comprar:hover { background: #2280f0; }
+
+    .btn-trocar {
+      background: transparent;
+      color: #4da6ff;
+      border: 1px solid #1e4d8c;
+      border-radius: 10px;
+      padding: 15px;
+      font-size: 15px;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .btn-trocar:hover { border-color: #4da6ff; background: #0a1e3a; }
+
+    /* GARANTIAS */
+    .garantias {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .garantia {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #7a9cc4;
+    }
+
+    .garantia span { font-size: 16px; }
+
+    /* DESCRIÇÃO */
+    .descricao-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 32px 40px;
+      border-top: 1px solid #1a2d55;
+    }
+
+    .descricao-wrap h2 {
+      font-size: 18px;
+      font-weight: 600;
+      color: #ffffff;
+      padding: 28px 0 16px;
+    }
+
+    .descricao-wrap p {
+      font-size: 14px;
+      color: #7a9cc4;
+      line-height: 1.8;
+      margin-bottom: 12px;
+    }
+
+    /* RODAPÉ */
+    .rodape {
+      border-top: 1px solid #1a2d55;
+      padding: 20px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: #0b1120;
+    }
+
+    .rodape p { font-size: 12px; color: #3a5a80; }
+    .rodape-links { display: flex; gap: 20px; }
+    .rodape-links a { font-size: 12px; color: #3a5a80; }
+    .rodape-links a:hover { color: #4da6ff; }
+
+    /* MOBILE */
+    @media (max-width: 700px) {
+      .produto-wrap { grid-template-columns: 1fr; padding: 20px 16px; }
+      .nav-links { display: none; }
+      .breadcrumb { padding: 12px 16px; }
+      .descricao-wrap { padding: 0 16px 32px; }
+      .rodape { flex-direction: column; text-align: center; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo">📱 iPhoneBR</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Comprar</a></li>
+      <li><a href="troca.html">Trocar</a></li>
+      <li><a href="#">Como funciona</a></li>
+      <li><a href="#">Contato</a></li>
+    </ul>
+    <div class="nav-direita">
+      <button class="btn-entrar">Entrar</button>
+      <button class="btn-cadastrar">Cadastrar</button>
+    </div>
+  </nav>
+
+  <!-- BREADCRUMB -->
+  <div class="breadcrumb">
+    <a href="index.html">Início</a> › <a href="index.html">Produtos</a> › iPhone 15 Pro
+  </div>
+
+  <!-- PRODUTO -->
+  <div class="produto-wrap">
+
+    <!-- GALERIA -->
+    <div class="galeria">
+      <div class="imagem-principal">📱</div>
+      <div class="miniaturas">
+        <div class="miniatura ativa">📱</div>
+        <div class="miniatura">📦</div>
+        <div class="miniatura">🔌</div>
+        <div class="miniatura">📋</div>
+      </div>
+    </div>
+
+    <!-- INFORMAÇÕES -->
+    <div class="produto-info">
+
+      <div class="produto-badge">
+        <span class="badge badge-verde">Seminovo</span>
+        <span class="badge badge-azul">Aceita troca</span>
+      </div>
+
+      <h1 class="produto-nome">iPhone 15 Pro<br>256GB Titânio</h1>
+
+      <div class="produto-avaliacao">
+        <span class="estrelas">★★★★★</span>
+        <span>4.9 · 38 avaliações</span>
+      </div>
+
+      <div class="produto-preco">
+        <span class="preco-atual">R$ 5.499</span>
+        <span class="preco-antigo">R$ 6.299</span>
+      </div>
+      <div class="preco-parcelado">ou 12x de R$ 458,25 sem juros</div>
+
+      <hr class="divider" />
+
+      <div class="specs">
+        <div class="spec">
+          <div class="spec-label">Armazenamento</div>
+          <div class="spec-valor">256 GB</div>
+        </div>
+        <div class="spec">
+          <div class="spec-label">Cor</div>
+          <div class="spec-valor">Titânio Natural</div>
+        </div>
+        <div class="spec">
+          <div class="spec-label">Condição</div>
+          <div class="spec-valor">Seminovo</div>
+        </div>
+        <div class="spec">
+          <div class="spec-label">Bateria</div>
+          <div class="spec-valor">89% de saúde</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="opcao-titulo">Armazenamento</div>
+        <div class="opcoes">
+          <button class="opcao-btn ativo">128 GB</button>
+          <button class="opcao-btn">256 GB</button>
+          <button class="opcao-btn">512 GB</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="opcao-titulo">Cor</div>
+        <div class="opcoes">
+          <button class="opcao-btn ativo">Titânio</button>
+          <button class="opcao-btn">Preto</button>
+          <button class="opcao-btn">Branco</button>
+          <button class="opcao-btn">Azul</button>
+        </div>
+      </div>
+
+      <hr class="divider" />
+
+      <div class="acoes">
+        <button class="btn-comprar">🛒 Comprar agora</button>
+        <button class="btn-trocar" onclick="window.location.href='troca.html'">🔄 Usar meu iPhone na troca</button>
+      </div>
+
+      <div class="garantias">
+        <div class="garantia"><span>✅</span> Produto verificado</div>
+        <div class="garantia"><span>🔒</span> Compra segura</div>
+        <div class="garantia"><span>📦</span> Entrega em 24h</div>
+        <div class="garantia"><span>↩️</span> 7 dias para troca</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- DESCRIÇÃO -->
+  <div class="descricao-wrap">
+    <hr class="divider" />
+    <h2>Descrição do produto</h2>
+    <p>iPhone 15 Pro em excelente estado de conservação. Aparelho seminovo com pequenas marcas de uso, sem arranhões na tela. Acompanha caixa original, cabo USB-C e documentação.</p>
+    <p>Chip A17 Pro com desempenho excepcional, câmera tripla com zoom óptico de 3x, tela Super Retina XDR de 6,1 polegadas e estrutura em titânio aeroespacial.</p>
+    <p>Bateria com 89% de saúde original, carregamento rápido e compatível com MagSafe. Desbloqueado para todas as operadoras.</p>
+  </div>
+
+  <!-- RODAPÉ -->
+  <footer class="rodape">
+    <p>© 2025 iPhoneBR — Todos os direitos reservados</p>
+    <div class="rodape-links">
+      <a href="#">Termos de uso</a>
+      <a href="#">Privacidade</a>
+      <a href="#">Contato</a>
+    </div>
+  </footer>
+
+  <script>
+    // Opções de armazenamento e cor
+    document.querySelectorAll('.opcoes').forEach(grupo => {
+      grupo.querySelectorAll('.opcao-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          grupo.querySelectorAll('.opcao-btn').forEach(b => b.classList.remove('ativo'));
+          btn.classList.add('ativo');
+        });
+      });
+    });
+
+    // Miniaturas
+    document.querySelectorAll('.miniatura').forEach(m => {
+      m.addEventListener('click', () => {
+        document.querySelectorAll('.miniatura').forEach(x => x.classList.remove('ativa'));
+        m.classList.add('ativa');
+      });
+    });
+  </script>
+
+</body>
+</html>

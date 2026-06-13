@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>iPhoneBR — Compre e troque iPhones</title>
+  <style>
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: #080d1a;
+      color: #ffffff;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    /* ===== NAVBAR ===== */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 32px;
+      background: #0b1120;
+      border-bottom: 1px solid #1a2d55;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 20px;
+      font-weight: 700;
+      color: #4da6ff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      letter-spacing: -0.5px;
+    }
+
+    .logo span {
+      font-size: 22px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      color: #7a9cc4;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #4da6ff;
+    }
+
+    .nav-direita {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-entrar {
+      background: transparent;
+      color: #4da6ff;
+      border: 1px solid #1e4d8c;
+      border-radius: 8px;
+      padding: 8px 18px;
+      font-size: 14px;
+      transition: all 0.2s;
+    }
+
+    .btn-entrar:hover {
+      background: #1a3a6e;
+      border-color: #4da6ff;
+    }
+
+    .btn-cadastrar {
+      background: #1a6fd4;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 18px;
+      font-size: 14px;
+      transition: background 0.2s;
+    }
+
+    .btn-cadastrar:hover {
+      background: #2280f0;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      background: linear-gradient(160deg, #0b1120 60%, #0d1e40);
+      text-align: center;
+      padding: 70px 24px 56px;
+      border-bottom: 1px solid #1a2d55;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -80px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(29,107,212,0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: #0d1e40;
+      border: 1px solid #1e4d8c;
+      color: #4da6ff;
+      font-size: 12px;
+      padding: 5px 14px;
+      border-radius: 99px;
+      margin-bottom: 20px;
+      letter-spacing: 0.5px;
+    }
+
+    .hero h1 {
+      font-size: 36px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 14px;
+      line-height: 1.2;
+      letter-spacing: -0.5px;
+    }
+
+    .hero h1 span {
+      color: #4da6ff;
+    }
+
+    .hero p {
+      font-size: 16px;
+      color: #7a9cc4;
+      margin-bottom: 32px;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+
+    .btn-primary {
+      background: #1a6fd4;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 13px 28px;
+      font-size: 15px;
+      font-weight: 500;
+      transition: background 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: #2280f0;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #4da6ff;
+      border: 1px solid #1e4d8c;
+      border-radius: 8px;
+      padding: 13px 28px;
+      font-size: 15px;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .btn-outline:hover {
+      border-color: #4da6ff;
+      background: #0d1e40;
+    }
+
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 22px;
+      font-weight: 700;
+      color: #4da6ff;
+    }
+
+    .stat span {
+      font-size: 12px;
+      color: #7a9cc4;
+    }
+
+    /* ===== FILTROS ===== */
+    .filtros-wrap {
+      background: #0b1120;
+      border-bottom: 1px solid #1a2d55;
+      padding: 14px 32px;
+    }
+
+    .filtros {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+    }
+
+    .filtros::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filtro-btn {
+      white-space: nowrap;
+      font-size: 13px;
+      padding: 7px 18px;
+      border-radius: 99px;
+      border: 1px solid #1a2d55;
+      background: #0d1426;
+      color: #7a9cc4;
+      transition: all 0.2s;
+    }
+
+    .filtro-btn:hover {
+      border-color: #4da6ff;
+      color: #4da6ff;
+    }
+
+    .filtro-btn.ativo {
+      background: #1a6fd4;
+      color: #fff;
+      border-color: #1a6fd4;
+    }
+
+    /* ===== PRODUTOS ===== */
+    .secao {
+      padding: 32px 32px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .secao-titulo {
+      font-size: 18px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .secao-link {
+      font-size: 13px;
+      color: #4da6ff;
+    }
+
+    .secao-link:hover {
+      text-decoration: underline;
+    }
+
+    .produtos {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 16px;
+      padding: 16px 32px 32px;
+    }
+
+    /* ===== CARD ===== */
+    .card {
+      background: #0d1426;
+      border: 1px solid #1a2d55;
+      border-radius: 14px;
+      padding: 16px;
+      cursor: pointer;
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s;
+    }
+
+    .card:hover {
+      border-color: #4da6ff;
+      box-shadow: 0 4px 24px rgba(29, 107, 212, 0.2);
+      transform: translateY(-2px);
+    }
+
+    .card-imagem {
+      width: 100%;
+      aspect-ratio: 1;
+      background: #111827;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      font-size: 52px;
+      border: 1px solid #1a2d55;
+    }
+
+    .card-modelo {
+      font-size: 15px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .card-info {
+      font-size: 12px;
+      color: #7a9cc4;
+      margin-bottom: 12px;
+    }
+
+    .card-rodape {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card-preco {
+      font-size: 16px;
+      font-weight: 700;
+      color: #4da6ff;
+    }
+
+    /* ===== BADGES ===== */
+    .badge {
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 99px;
+      font-weight: 500;
+    }
+
+    .badge-verde   { background: #0a2218; color: #4caf7d; border: 1px solid #1a4d35; }
+    .badge-azul    { background: #0a1e3a; color: #4da6ff; border: 1px solid #1a3d70; }
+    .badge-amarelo { background: #2a1a00; color: #f0b429; border: 1px solid #4d3200; }
+
+    /* ===== COMO FUNCIONA ===== */
+    .como-funciona {
+      background: #0b1120;
+      border-top: 1px solid #1a2d55;
+      border-bottom: 1px solid #1a2d55;
+      padding: 40px 32px;
+    }
+
+    .como-funciona h2 {
+      font-size: 20px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 28px;
+      text-align: center;
+    }
+
+    .passos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+    }
+
+    .passo {
+      background: #0d1426;
+      border: 1px solid #1a2d55;
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .passo-icone {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+
+    .passo h3 {
+      font-size: 14px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .passo p {
+      font-size: 12px;
+      color: #7a9cc4;
+      line-height: 1.5;
+    }
+
+    /* ===== SEÇÃO TROCA ===== */
+    .secao-troca {
+      margin: 28px 32px;
+      background: linear-gradient(135deg, #0d1e40, #0d2860);
+      border: 1px solid #1e4d8c;
+      border-radius: 14px;
+      padding: 28px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .troca-icone {
+      font-size: 40px;
+      flex-shrink: 0;
+    }
+
+    .troca-texto h3 {
+      font-size: 17px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .troca-texto p {
+      font-size: 13px;
+      color: #7a9cc4;
+    }
+
+    .btn-troca {
+      margin-left: auto;
+      background: #1a6fd4;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 24px;
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: background 0.2s;
+    }
+
+    .btn-troca:hover {
+      background: #2280f0;
+    }
+
+    /* ===== RODAPÉ ===== */
+    .rodape {
+      border-top: 1px solid #1a2d55;
+      padding: 20px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: #0b1120;
+    }
+
+    .rodape p {
+      font-size: 12px;
+      color: #3a5a80;
+    }
+
+    .rodape-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .rodape-links a {
+      font-size: 12px;
+      color: #3a5a80;
+      transition: color 0.2s;
+    }
+
+    .rodape-links a:hover {
+      color: #4da6ff;
+    }
+
+    /* ===== MOBILE ===== */
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .hero h1 { font-size: 26px; }
+      .hero-stats { gap: 24px; }
+      .secao-troca { flex-direction: column; align-items: flex-start; }
+      .btn-troca { margin-left: 0; width: 100%; text-align: center; }
+      .rodape { flex-direction: column; text-align: center; }
+      .produtos { padding: 16px; }
+      .secao { padding: 24px 16px 8px; }
+      .como-funciona { padding: 32px 16px; }
+      .secao-troca { margin: 20px 16px; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo">
+      <span>📱</span> iPhoneBR
+    </div>
+    <ul class="nav-links">
+      <li><a href="#">Comprar</a></li>
+      <li><a href="#">Trocar</a></li>
+      <li><a href="#">Como funciona</a></li>
+      <li><a href="#">Contato</a></li>
+    </ul>
+    <div class="nav-direita">
+      <button class="btn-entrar">Entrar</button>
+      <button class="btn-cadastrar">Cadastrar</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-tag">✦ Produtos verificados e com garantia</div>
+    <h1>Compre e troque iPhones<br><span>com segurança</span></h1>
+    <p>Os melhores preços do mercado, aparelhos verificados e processo de troca simples e rápido.</p>
+    <div class="hero-btns">
+      <button class="btn-primary">Ver produtos</button>
+      <button class="btn-outline">Fazer uma troca</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <strong>+1.200</strong>
+        <span>Produtos vendidos</span>
+      </div>
+      <div class="stat">
+        <strong>98%</strong>
+        <span>Clientes satisfeitos</span>
+      </div>
+      <div class="stat">
+        <strong>24h</strong>
+        <span>Entrega expressa</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FILTROS -->
+  <div class="filtros-wrap">
+    <div class="filtros">
+      <button class="filtro-btn ativo" onclick="filtroAtivo(this)">Todos</button>
+      <button class="filtro-btn" onclick="filtroAtivo(this)">iPhone 16</button>
+      <button class="filtro-btn" onclick="filtroAtivo(this)">iPhone 15</button>
+      <button class="filtro-btn" onclick="filtroAtivo(this)">iPhone 14</button>
+      <button class="filtro-btn" onclick="filtroAtivo(this)">iPhone 13</button>
+      <button class="filtro-btn" onclick="filtroAtivo(this)">Abaixo de R$3.000</button>
+      <button class="filtro-btn" onclick="filtroAtivo(this)">Aceita troca</button>
+      <button class="filtro-btn" onclick="filtroAtivo(this)">Novo</button>
+      <button class="filtro-btn" onclick="filtroAtivo(this)">Seminovo</button>
+    </div>
+  </div>
+
+  <!-- PRODUTOS -->
+  <main>
+    <div class="secao">
+      <h2 class="secao-titulo">Produtos disponíveis</h2>
+      <a href="#" class="secao-link">Ver todos →</a>
+    </div>
+
+    <div class="produtos">
+
+      <div class="card">
+        <div class="card-imagem">📱</div>
+        <div class="card-modelo">iPhone 15 Pro</div>
+        <div class="card-info">256GB · Titânio · Seminovo</div>
+        <div class="card-rodape">
+          <span class="card-preco">R$ 5.499</span>
+          <span class="badge badge-azul">Troca</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-imagem">📱</div>
+        <div class="card-modelo">iPhone 14</div>
+        <div class="card-info">128GB · Preto · Usado</div>
+        <div class="card-rodape">
+          <span class="card-preco">R$ 3.199</span>
+          <span class="badge badge-verde">Novo</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-imagem">📱</div>
+        <div class="card-modelo">iPhone 13</div>
+        <div class="card-info">128GB · Azul · Usado</div>
+        <div class="card-rodape">
+          <span class="card-preco">R$ 2.599</span>
+          <span class="badge badge-amarelo">Troca</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-imagem">📱</div>
+        <div class="card-modelo">iPhone 16</div>
+        <div class="card-info">512GB · Branco · Novo</div>
+        <div class="card-rodape">
+          <span class="card-preco">R$ 7.299</span>
+          <span class="badge badge-verde">Novo</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-imagem">📱</div>
+        <div class="card-modelo">iPhone 15</div>
+        <div class="card-info">256GB · Rosa · Seminovo</div>
+        <div class="card-rodape">
+          <span class="card-preco">R$ 4.299</span>
+          <span class="badge badge-azul">Troca</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-imagem">📱</div>
+        <div class="card-modelo">iPhone 14 Pro</div>
+        <div class="card-info">512GB · Roxo · Seminovo</div>
+        <div class="card-rodape">
+          <span class="card-preco">R$ 4.899</span>
+          <span class="badge badge-verde">Novo</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- COMO FUNCIONA -->
+    <div class="como-funciona">
+      <h2>Como funciona</h2>
+      <div class="passos">
+        <div class="passo">
+          <div class="passo-icone">🔍</div>
+          <h3>Escolha o produto</h3>
+          <p>Navegue pelo catálogo e encontre o iPhone ideal pra você.</p>
+        </div>
+        <div class="passo">
+          <div class="passo-icone">🔄</div>
+          <h3>Avalie sua troca</h3>
+          <p>Informe o modelo que você tem e receba uma avaliação na hora.</p>
+        </div>
+        <div class="passo">
+          <div class="passo-icone">💳</div>
+          <h3>Finalize o pedido</h3>
+          <p>Pague com Pix, cartão ou use o valor da troca como desconto.</p>
+        </div>
+        <div class="passo">
+          <div class="passo-icone">📦</div>
+          <h3>Receba em casa</h3>
+          <p>Entrega expressa em até 24h para todo o Brasil.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEÇÃO TROCA -->
+    <div class="secao-troca">
+      <div class="troca-icone">🔄</div>
+      <div class="troca-texto">
+        <h3>Quer trocar seu iPhone?</h3>
+        <p>Avalie seu aparelho agora e encontre o modelo ideal pra você com desconto na troca.</p>
+      </div>
+      <button class="btn-troca">Iniciar troca →</button>
+    </div>
+  </main>
+
+  <!-- RODAPÉ -->
+  <footer class="rodape">
+    <p>© 2025 iPhoneBR — Todos os direitos reservados</p>
+    <div class="rodape-links">
+      <a href="#">Termos de uso</a>
+      <a href="#">Privacidade</a>
+      <a href="#">Contato</a>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    function filtroAtivo(btn) {
+      document.querySelectorAll('.filtro-btn').forEach(b => b.classList.remove('ativo'));
+      btn.classList.add('ativo');
+    }
+  </script>
+
+</body>
+</html>
+
